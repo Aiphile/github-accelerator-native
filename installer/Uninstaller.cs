@@ -1,4 +1,4 @@
-// 网络加速器 · 原生版 卸载程序（Windows，per-user / 便携版通用，无需管理员权限）
+// 网络加速器 · 原生版 卸载程序（Windows，per-user 安装版卸载程序，无需管理员权限）
 // 行为：
 //   1) 如本目录的加速器正在运行：向原生主窗口发 WM_CLOSE 让它还原代理、Git 与托盘后退出，失败则只结束本目录的进程
 //   2) 还原系统代理与 Git 代理（仅当当前代理确实指向本程序 127.0.0.1:17890）
@@ -22,8 +22,8 @@ using Microsoft.Win32;
 [assembly: AssemblyProduct("网络加速器 原生版")]
 [assembly: AssemblyCompany("Aiphile")]
 [assembly: AssemblyCopyright("MIT License")]
-[assembly: AssemblyVersion("2.0.0.0")] // preflight-audit:ignore (version, not an IPv4 address)
-[assembly: AssemblyFileVersion("2.0.0.0")] // preflight-audit:ignore (version, not an IPv4 address)
+[assembly: AssemblyVersion("2.1.0.0")] // preflight-audit:ignore (version, not an IPv4 address)
+[assembly: AssemblyFileVersion("2.1.0.0")] // preflight-audit:ignore (version, not an IPv4 address)
 
 namespace GitHubAcceleratorNativeUninstaller
 {

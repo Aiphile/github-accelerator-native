@@ -1,25 +1,24 @@
-# 网络加速器 · Windows 原生版（v2.0.0）
+# 网络加速器 · Windows 原生版（v2.1.0）
 
-Windows 本地网络加速器，**C++ 全原生重写版（技术验证分支）**：单个 exe 约 **0.8 MB**，不携带 Electron / Chromium / Node.js，界面与桌面悬浮球全部用 Direct2D + DirectWrite 自绘。
+Windows 本地网络加速器，**C++ 全原生桌面客户端**：单个 exe 约 **0.8 MB**，不携带 Electron / Chromium / Node.js，界面与桌面悬浮球全部用 Direct2D + DirectWrite 自绘。
 
 面向 GitHub、16 个实测偏慢的学术文献站，以及 USDA 农业报告站。打开即自动开启系统代理与 Git 代理；免证书、免管理员，只做本地 TCP 转发，TLS 始终由浏览器与站点端到端完成。
 
-> 这是「体积更小、资源占用更少」的技术验证分支，与主仓库 [Aiphile/github-accelerator](https://github.com/Aiphile/github-accelerator)（Electron 桌面版）**分开发布**。v2.0.0 起功能已与 Electron **v1.7.1** 对齐，可独立日常使用。
+> **v2.1.0 起，原生版是唯一在维护的 Windows 桌面版**：只发布安装版（不再提供便携包）；旧的 Electron 桌面版（v1.7.1）已停止维护并归档，请先卸载旧版再安装本版。
 
 ## 下载与安装
 
 | 文件 | 说明 |
 |---|---|
-| [github-accelerator-native-setup-v2.0.0.exe](https://github.com/Aiphile/github-accelerator-native/releases/latest/download/github-accelerator-native-setup-v2.0.0.exe) | 安装版（推荐）：一键安装到 `%LOCALAPPDATA%\Programs\GitHubAcceleratorNative`，创建快捷方式并登记「应用和功能」，带独立卸载程序 |
-| [github-accelerator-native-portable-v2.0.0.zip](https://github.com/Aiphile/github-accelerator-native/releases/latest/download/github-accelerator-native-portable-v2.0.0.zip) | 便携版：解压后运行 `网络加速器.exe`，包内同样带 `卸载程序.exe` |
+| [github-accelerator-native-setup-v2.1.0.exe](https://github.com/Aiphile/github-accelerator-native/releases/latest/download/github-accelerator-native-setup-v2.1.0.exe) | 唯一发布物 · 安装版：一键安装到 `%LOCALAPPDATA%\Programs\GitHubAcceleratorNative`，创建快捷方式并登记「应用和功能」，带独立卸载程序 |
 | [GitHub Releases](https://github.com/Aiphile/github-accelerator-native/releases) | 全部版本、校验值与更新记录 |
 
 - 系统要求：Windows 10 / 11 x64；无需管理员权限，无需另装 .NET / VC++ 运行库。
-- **完全卸载**：安装版从「设置 → 应用 → 网络加速器 原生版」、开始菜单「卸载网络加速器 原生版」或程序目录 `卸载程序.exe` 卸载；便携版直接运行包内 `卸载程序.exe`。卸载会先让正在运行的加速器完整退出并还原系统代理与 Git，再清理快捷方式、开机自启项、卸载登记项，最后删除整个程序文件夹（含 `runtime`、日志、偏好与卸载程序自身），浏览器、Git 配置、桌面文件不受影响。
+- **完全卸载**：从「设置 → 应用 → 网络加速器 原生版」、开始菜单「卸载网络加速器 原生版」或程序目录 `卸载程序.exe` 卸载。卸载会先让正在运行的加速器完整退出并还原系统代理与 Git，再清理快捷方式、开机自启项、卸载登记项，最后删除整个程序文件夹（含 `runtime`、日志、偏好与卸载程序自身），浏览器、Git 配置、桌面文件不受影响。
 
 ## 体积与资源
 
-| 项目 | Electron 桌面版 v1.7.1 | C++ 原生版 v2.0.0 |
+| 项目 | Electron 桌面版 v1.7.1（已归档） | C++ 原生版 v2.1.0 |
 |---|---|---|
 | 可执行文件 | 约 150 MB（另带整套 Chromium 运行时，解压后约 310 MB） | **约 0.8 MB 单文件** |
 | 运行时依赖 | Electron / Chromium / Node.js | 仅 Windows 自带系统 DLL（无第三方运行库） |
@@ -27,7 +26,7 @@ Windows 本地网络加速器，**C++ 全原生重写版（技术验证分支）
 | 面板端口 | 127.0.0.1:17891 本地网页服务 | 无（不再起 Web 面板服务） |
 | 内存占用（本机实测） | — | 主界面约 80–90 MB；收进托盘隐藏后约 25 MB |
 
-## 与 Electron v1.7.1 对齐的功能
+## 功能
 
 - **桌面悬浮球**：默认开启，76×84 DIP 透明无边框置顶、不占任务栏，默认停在工作区右侧垂直居中（避开右下角通知区）。圆形球 54 px，外圈与底部胶囊显示「加速中 / 检测中 / 已暂停 / 未连接」；左键唤回主界面，按住可拖动并记住位置（自动限制在当前显示器工作区内），右键菜单为「打开主界面 / 隐藏悬浮球（可在主界面重新开启）/ 退出程序（还原网络）」。主界面顶栏与托盘右键菜单均可切换开关；收进托盘时若悬浮球开启则不再弹提示气泡。
 - **退出与最小化**：点主窗口 × 或按 Alt+F4 = 完全退出（还原系统代理与 Git、移除托盘与悬浮球、清理 pid）；最小化 = 只缩到任务栏；「收进托盘」= 隐藏主窗口、加速与悬浮球继续运行。退出入口还有托盘菜单与悬浮球右键菜单。
@@ -42,26 +41,26 @@ Windows 本地网络加速器，**C++ 全原生重写版（技术验证分支）
 - **托盘与单实例**：双击托盘图标或再启动一次 exe 会唤回主窗口（单实例，不会启动第二份）。
 - **开机自启**：可选开关，写当前用户 `HKCU\...\Run` 值 `github-accelerator`，带 `--autostart` 启动时不弹主窗口、直接进入后台（悬浮球开启时照常显示）。
 - **网络急救**：面板右上角「网络急救」或托盘菜单可清理失效代理残留；命令行 `--check`（只在代理失效时清理）与 `--restore`（强制还原）供快捷方式或脚本调用。崩溃时通过未处理异常过滤器紧急清除系统代理。
-- **双皮肤 + 高 DPI**：PerMonitorV2 感知；窗口 1180×900 逻辑像素，最小 960×640。
+- **高 DPI**：PerMonitorV2 感知；窗口 1180×900 逻辑像素，最小 960×640。
 - **兼容性**：Windows 10 / 11 x64，UCRT 系统自带；无需安装 .NET / VC++ 运行库。
 
 ## 使用
 
-见 [使用说明.txt](使用说明.txt)；便携包用户可先看 [便携版说明.txt](便携版说明.txt)。
+见 [使用说明.txt](使用说明.txt)。
 
 ## 从源码构建
 
 需要 MinGW-w64（GCC 16 x64 UCRT，静态链接可用）与 PowerShell（安装器/卸载器使用 Windows 自带的 .NET Framework 4 `csc.exe`）：
 
 ```powershell
-# 一键出全套发布物：主程序 + 便携 zip（含卸载程序）+ 安装程序 + SHA256SUMS.txt
+# 一键出发布物：主程序 + 安装程序 + SHA256SUMS.txt
 .\build-release.ps1 -MinGW "D:\tools\mingw64\mingw64\bin"
 
 # 也可分步：
 .\build.ps1 -MinGW "D:\tools\mingw64\mingw64\bin"   # -> build\github-accelerator.exe
 .\build-uninstaller.ps1                             # -> build\tools\卸载程序.exe
-.\build-portable.ps1                                # -> dist\github-accelerator-native-portable-v2.0.0.zip
-.\build-installer.ps1                               # -> dist\github-accelerator-native-setup-v2.0.0.exe
+.\build-payload.ps1                                 # -> build\payload-v2.1.0.zip（仅内部载荷，不发布）
+.\build-installer.ps1                               # -> dist\github-accelerator-native-setup-v2.1.0.exe
 ```
 
 `build.ps1` 编译 `src\*.cpp` 与 `res\app.rc`，静态链接 `-ld2d1 -ldwrite -lws2_32 -lwinhttp -lwininet -lsecur32 -lcrypt32 -lshlwapi -lole32 -luuid -lgdi32 -lshell32 -luser32 -ladvapi32 -lcomctl32 -ldwmapi`。安装器与卸载器是 .NET Framework 4 的 WinForms 小程序，不需要管理员权限，源码在 `installer\`。
@@ -87,17 +86,17 @@ tests\                 代理与节点探测测试程序
 qa\qa_helpers.ps1      真机自动化测试辅助脚本（DPI aware + EnumWindows 定位主窗口/悬浮球）
 build.ps1              编译主程序
 build-uninstaller.ps1  编译卸载程序
-build-portable.ps1     组装便携 zip
-build-installer.ps1    编译安装程序（内嵌便携 zip 载荷）
-build-release.ps1      一键构建全套发布物并生成 SHA256SUMS.txt
+build-payload.ps1      组装安装程序内部载荷 zip（不发布）
+build-installer.ps1    编译安装程序（内嵌载荷）
+build-release.ps1      一键构建安装版并生成 SHA256SUMS.txt
 ```
 
 运行态文件位于 exe 同目录的 `runtime\`（`app.log`、`prefs.json`、`state.json`、`restore.log`、`app.pid`），不纳入版本控制。
 
-## 与 Electron 版的关系
+## 版本说明
 
-- v2.0.0 原生版是独立工程与独立仓库 `Aiphile/github-accelerator-native`，按「技术验证分支」单独发布，不改动原 `Aiphile/github-accelerator` 工程与已发布版本；两边 Release 附件各自独立，不混淆。
-- 与 Electron v1.7.1 功能对齐，但**不要同时运行两个版本**：它们都使用 `127.0.0.1:17890`，会争抢端口与系统代理。
+- v2.1.0 起只提供安装版，不再提供便携 zip；旧版 Electron 桌面版仓库 `Aiphile/github-accelerator` 已归档停止维护，历史版本仅供回看。
+- **不要与旧 Electron 版同时运行**：两者都使用 `127.0.0.1:17890`，会争抢端口与系统代理；升级前请先卸载旧版。
 - 桌面悬浮球为原生独立置顶透明窗口（`WS_EX_LAYERED | WS_EX_TOPMOST | WS_EX_TOOLWINDOW`），不占任务栏，关闭主窗口时一并销毁。
 
 ## 边界

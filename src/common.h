@@ -69,7 +69,7 @@ std::string JsonEscape(const std::string& s);
 struct Prefs {
     bool ef = false;       // false = 原版, true = 仿终末地风格
     bool tourDone = false;
-    bool floatEnabled = true; // 桌面悬浮球默认开启（与 Electron v1.7.1 一致）
+    bool floatEnabled = true; // 桌面悬浮球默认开启
     bool hasFloatPos = false; // 是否保存过悬浮球位置
     int floatX = 0, floatY = 0; // 物理像素坐标
 };

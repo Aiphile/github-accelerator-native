@@ -1,6 +1,6 @@
 #requires -Version 5.1
 # 编译原生版 Windows 安装程序（.NET Framework csc，无需管理员权限；安装时注册「应用和功能」卸载项与开始菜单卸载入口）
-# 用法：pwsh -File build-installer.ps1 [-PayloadZip <便携包 zip 路径>] [-OutFile <输出 exe 路径>]
+# 用法：pwsh -File build-installer.ps1 [-PayloadZip <安装载荷 zip 路径>] [-OutFile <输出 exe 路径>]
 param(
     [string]$PayloadZip = '',
     [string]$OutFile = ''
@@ -10,8 +10,8 @@ $root = $PSScriptRoot
 $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
 $src = Join-Path $root 'installer\Setup.cs'
 $icon = Join-Path $root 'res\app.ico'
-if (-not $PayloadZip) { $PayloadZip = Join-Path $root 'dist\github-accelerator-native-portable-v2.0.0.zip' }
-if (-not $OutFile) { $OutFile = Join-Path $root 'dist\github-accelerator-native-setup-v2.0.0.exe' }
+if (-not $PayloadZip) { $PayloadZip = Join-Path $root 'build\payload-v2.1.0.zip' }
+if (-not $OutFile) { $OutFile = Join-Path $root 'dist\github-accelerator-native-setup-v2.1.0.exe' }
 
 if (-not (Test-Path -LiteralPath $csc)) { throw "未找到 csc.exe: $csc" }
 if (-not (Test-Path -LiteralPath $PayloadZip)) { throw "未找到载荷 zip: $PayloadZip" }
